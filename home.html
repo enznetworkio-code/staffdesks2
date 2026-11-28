@@ -1,29 +1,92 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="StaffDesk is a staff management workspace for Discord communities.">
-  <title>StaffDesk — Staff management for Discord</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font: 16px/1.6 system-ui, sans-serif;
-      background: #101115;
-      color: #f1f2f6;
-    }
-    body { max-width: 70rem; margin: auto; padding: 0 1.5rem; }
-    header { padding: 1.5rem 0; border-bottom: 1px solid #2e3039; font-weight: 650; }
-    main { padding: clamp(4rem, 12vw, 10rem) 0; }
-    h1 { max-width: 15ch; margin: 0; font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1.05; letter-spacing: -.055em; }
-    p { max-width: 48ch; margin-top: 1.5rem; color: #b5b8c8; font-size: 1.125rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="StaffDesk brings staff roles, team records, and assignments together for Discord communities.">
+<meta name="theme-color" content="#0e0e17">
+<title>StaffDesk — Discord staff operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="demo.js"></script>
 </head>
 <body>
-  <header>StaffDesk</header>
-  <main>
-    <h1>Staff management for Discord communities</h1>
-    <p>Manage staff roles, team records, and assignments in one workspace.</p>
-  </main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><nav class="wrap nav" aria-label="Main navigation">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true">≋</span> StaffDesk</a>
+<div class="nav-links"><a href="#features">Features</a><a href="#setup">Setup</a><a href="#faq">FAQ</a></div>
+<a class="button secondary" href="#demo">Open demo</a>
+</nav></header>
+<main id="main">
+<section class="hero" id="top">
+<div class="wrap">
+<div class="intro">
+<p class="eyebrow"><span></span> BUILT FOR DISCORD COMMUNITIES</p>
+<h1>Run your staff team <em>with clarity.</em></h1>
+<p class="lede">Bring Discord roles, staff records, and team assignments into one workspace. See who owns the work and what changed along the way.</p>
+<div class="actions"><a class="button primary" href="#demo">Explore the workspace</a><a class="button secondary" href="#setup">See how setup works</a></div>
+</div>
+<section id="demo" class="product" aria-labelledby="demo-heading">
+<div class="product-top"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><h2 id="demo-heading">Workspace preview</h2><span class="demo-label">Sample data</span></div>
+<div class="app">
+<div class="sidebar">
+<div class="team"><span class="team-icon" aria-hidden="true">N</span><div><strong>Northstar</strong><small>Community workspace</small></div></div>
+<div class="tablist" role="tablist" aria-label="Workspace views">
+<button id="tab-directory" role="tab" aria-controls="directory" aria-selected="true" data-target="directory"><span aria-hidden="true">◉</span> Directory</button>
+<button id="tab-tasks" role="tab" aria-controls="tasks" aria-selected="false" tabindex="-1" data-target="tasks"><span aria-hidden="true">☷</span> Tasks</button>
+<button id="tab-activity" role="tab" aria-controls="activity" aria-selected="false" tabindex="-1" data-target="activity"><span aria-hidden="true">◷</span> Activity</button>
+</div>
+</div>
+<div class="app-body">
+<section role="tabpanel" tabindex="0" aria-labelledby="tab-directory" id="directory">
+<div class="panel-head"><div><p class="crumb">Workspace / Staff</p><h3>Staff directory</h3><p>Track roles and staff membership.</p></div><span class="tag violet">3 staff</span></div>
+<div class="records"><div class="record record-head"><span>Member</span><span>Discord role</span><span>Status</span></div>
+<div class="record"><span class="person"><b class="avatar lilac">AL</b> Avery Lane</span><span>Lead admin</span><span class="tag green">Active</span></div>
+<div class="record"><span class="person"><b class="avatar peach">JM</b> Jules Moreno</span><span>Moderator</span><span class="tag green">Active</span></div>
+<div class="record"><span class="person"><b class="avatar blue">SK</b> Sam Kim</span><span>Trial mod</span><span class="tag violet">In training</span></div>
+</div></section>
+<section role="tabpanel" tabindex="0" aria-labelledby="tab-tasks" id="tasks" hidden>
+<div class="panel-head"><div><p class="crumb">Workspace / Tasks</p><h3>Team assignments</h3><p>See who owns each assignment and when it’s due.</p></div><span class="tag violet">3 tasks</span></div>
+<div class="records"><div class="record record-head"><span>Task</span><span>Owner</span><span>Due</span></div>
+<div class="record"><strong>Review the mod queue</strong><span>Jules</span><span class="tag green">Today</span></div>
+<div class="record"><strong>Finish trial checklist</strong><span>Sam</span><span class="tag violet">Friday</span></div>
+<div class="record"><strong>Update staff handbook</strong><span>Avery</span><span class="tag violet">Monday</span></div>
+</div></section>
+<section role="tabpanel" tabindex="0" aria-labelledby="tab-activity" id="activity" hidden>
+<div class="panel-head"><div><p class="crumb">Workspace / Activity</p><h3>Audit log</h3><p>See who took each action and when.</p></div></div>
+<div class="records"><div class="record record-head"><span>Action</span><span>Actor</span><span>When</span></div>
+<div class="record"><strong>Role sync completed</strong><span>StaffDesk</span><span>Today</span></div>
+<div class="record"><strong>Promotion recorded</strong><span>Avery</span><span>Yesterday</span></div>
+<div class="record"><strong>Warning recorded</strong><span>Jules</span><span>Yesterday</span></div>
+</div></section>
+</div></div></section>
+</div></section>
+<section class="wrap section" id="features">
+<div class="section-heading"><p class="eyebrow">STAFF OPERATIONS</p><h2>Know who’s on staff,<br> who owns the work, and what changed.</h2></div>
+<div class="features">
+<article><span class="feature-icon" aria-hidden="true">⇄</span><h3>Discord role sync</h3><p>Review suggested staff roles and see why they were picked. Keep manual choices in place when roles sync again.</p></article>
+<article><span class="feature-icon" aria-hidden="true">◎</span><h3>Staff profiles</h3><p>See each member’s rank and staff history, including past promotions and warnings.</p></article>
+<article><span class="feature-icon" aria-hidden="true">☷</span><h3>Team assignments</h3><p>Give each task an owner, a priority, and a deadline. See what’s open or overdue.</p></article>
+<article><span class="feature-icon" aria-hidden="true">◷</span><h3>Audit history</h3><p>Review who issued a warning, changed a role, or updated workspace settings.</p></article>
+</div></section>
+<section class="setup-band" id="setup"><div class="wrap section setup-grid">
+<div><p class="eyebrow">GETTING STARTED</p><h2>Start with the roles you already use.</h2></div>
+<ol class="steps">
+<li><strong>Connect your server</strong><p>Sign in with Discord and choose the server you manage.</p></li>
+<li><strong>Run <code>/setup</code></strong><p>Invite the bot and review staff role suggestions based on names, permissions, and hierarchy.</p></li>
+<li><strong>Confirm your roles</strong><p>Adjust the selection before StaffDesk creates profiles for members who hold those roles.</p></li>
+</ol></div></section>
+<section class="wrap section faq" id="faq">
+<div><p class="eyebrow">FAQ</p><h2>Common questions</h2></div>
+<div class="questions">
+<details><summary>What if StaffDesk suggests the wrong role?</summary><p>You can change the suggestions before confirming. Roles you select manually stay in place during later syncs.</p></details>
+<details><summary>What happens when a staff member leaves?</summary><p>StaffDesk archives their profile and retains their records. If they rejoin, their history stays with the same profile.</p></details>
+<details><summary>Can I connect my server from this preview?</summary><p>This version is a public demo with sample records. Discord sign-in and bot setup need to be connected before you can create a live workspace.</p></details>
+</div></section>
+<section class="wrap closing"><div><h2>See how your team could work.</h2><a class="button primary" href="#demo">Explore the workspace</a></div></section>
+</main>
+<footer class="wrap footer"><a class="brand" href="#top"><span class="mark" aria-hidden="true">≋</span> StaffDesk</a><p>Independent project. Unaffiliated with Discord Inc.</p></footer>
 </body>
 </html>

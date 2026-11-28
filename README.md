@@ -1,9 +1,9 @@
 # StaffDesk Website
 
-This folder is the website starter. Upload its contents to the root of the website GitHub repository.
+The public landing page and interactive workspace demo use static HTML, CSS, and JavaScript. The demo uses fictional records and does not require a Discord account.
 
-- Edit the homepage in `home.html`.
-- On Vercel, `vercel.json` serves that page at `/` and redirects explicit `/index.html` visits to `/`.
-- `index.html` is the fallback for basic static hosts, including GitHub Pages. If you host on one of those, copy `home.html` over `index.html` after each homepage edit.
+Upload the contents of this folder to the root of the website repository. On Vercel, / serves home.html and /index.html redirects to /. No build command is needed.
 
-Preview by opening `home.html` in a browser. This starter is intended for a preview deployment while the existing StaffDesk source and sign-in flow are reviewed.
+Open home.html to preview locally. Edit home.html and copy it over index.html to keep the fallback current for basic static hosts. Keep styles.css and demo.js beside both HTML files.
+
+Discord sign-in and live workspace operations require a separate backend connection.
